@@ -1,0 +1,50 @@
+{
+  "name": "animal-shop-pos",
+  "productName": "Animal Shop POS",
+  "version": "1.0.0",
+  "description": "Point of sale for an animal-food shop, with offline-first AI product recognition (Firebase AI Logic hybrid inference)",
+  "main": "main.js",
+  "author": "Shop",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "build:ai": "node build-ai.mjs",
+    "test": "vitest run",
+    "prestart": "node build-ai.mjs",
+    "predist": "node build-ai.mjs"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.2",
+    "firebase": "^13.4.0",
+    "html5-qrcode": "^2.3.8",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "dz.shop.pos",
+    "productName": "Animal Shop POS",
+    "files": [
+      "main.js",
+      "app/**",
+      "build/**"
+    ],
+    "extraResources": [],
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "license": "Apache-2.0"
+}
